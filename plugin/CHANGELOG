@@ -1,3 +1,6 @@
+3.4.12
+ - f... CRLF in strings.txt
+ 
 3.4.11 
  - fix oggstream 32 bits issues
  - unsollicited pause sends "pause 1", not a toggle
