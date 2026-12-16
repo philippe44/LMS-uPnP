@@ -136,6 +136,8 @@
 			<option [% IF entry.1 == accept_nexturi %]selected[% END %] value="[% entry.1 %]">[% entry.0 | string %]</option>
 		[% END %]
 		</select>
+		[% "PLUGIN_UPNPBRIDGE_SHORTTRACKTHRESHOLD" | string %]
+		<input type="text" class="stdedit" name="short_track_threshold" id="short_track_threshold" value="[% short_track_threshold %]" style="width:50px">
 		[% "PLUGIN_UPNPBRIDGE_NEXTDELAY" | string %]
 		<input type="text" class="stdedit" name="next_delay" id="next_delay" value="[% next_delay %]" style="width:20px">		
 		[% "PLUGIN_UPNPBRIDGE_SEEKAFTERPAUSE" | string %]
