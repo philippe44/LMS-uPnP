@@ -486,7 +486,7 @@ static bool handle_http(struct thread_ctx_s *ctx, cache_buffer* cache, bool *use
 	key_data_list_t hdr = { 63, headers };
 	int len, id;
 
-	if (!http_parse_simple(sock, &request, &hdr, &body, &len)) {
+	if (!http_parse_simple(sock, &request, &hdr, &body, &len, 0)) {
 		LOG_WARN("[%p]: http parsing error %s", ctx, request);
 		NFREE(body);
 		NFREE(request);

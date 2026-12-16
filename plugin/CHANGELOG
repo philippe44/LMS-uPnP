@@ -1,3 +1,7 @@
+3.5.0
+ - add short_track_threshold
+ - update crosstools (http_parse_simple)
+ 
 3.4.12
  - f... CRLF in strings.txt
  
