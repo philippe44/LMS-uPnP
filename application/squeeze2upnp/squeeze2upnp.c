@@ -386,7 +386,7 @@ bool sq_callback(void *caller, sq_action_t action, ...) {
 			(void)!asprintf(&ProtoInfo, "http-get:*:%s:%s", p->mimetype, DLNAfeatures);
 			free(DLNAfeatures);
 
-			bool GapTrack = !Device->sq_config.roon_mode && p->metadata.duration < Device->Config.ShortTrackThreshold;
+			bool GapTrack = !Device->sq_config.roon_mode && (!p->metadata.duration || p->metadata.duration < Device->Config.ShortTrackThreshold);
 
 			// Sonos requires special prefix for ICY but it can't be a repeating stream (must have no duration)
 			if ((!p->metadata.duration || p->metadata.live_duration != -1) && (*Device->Service[TOPOLOGY_IDX].ControlURL) &&
@@ -774,7 +774,7 @@ static void _ProcessVolume(char *Volume, struct sMR* Device) {
 
 /*----------------------------------------------------------------------------*/
 static void NextTrack(struct sMR *Device) {
-	Device->GapTrack = Device->NextMetaData.duration < Device->Config.ShortTrackThreshold;
+	Device->GapTrack = !Device->NextMetaData.duration || Device->NextMetaData.duration < Device->Config.ShortTrackThreshold;
 	Device->Duration = Device->NextMetaData.duration;
 	Device->Elapsed = Device->ElapsedAccrued = 0;
 	AVTSetURI(Device, Device->NextURI, &Device->NextMetaData, Device->NextProtoInfo);
