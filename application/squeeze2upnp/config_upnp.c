@@ -88,6 +88,7 @@ void SaveConfig(char *name, void *ref, bool full) {
 	XMLUpdateNode(doc, common, false, "send_coverart", "%d", (int) glMRConfig.SendCoverArt);
 	XMLUpdateNode(doc, common, false, "max_volume", "%d", glMRConfig.MaxVolume);
 	XMLUpdateNode(doc, common, false, "accept_nexturi", "%d", (int) glMRConfig.AcceptNextURI);
+	XMLUpdateNode(doc, common, false, "short_track_threshold", "%d", (int)glMRConfig.ShortTrackThreshold);
 	XMLUpdateNode(doc, common, false, "next_delay", "%d", (int)glDeviceParam.next_delay);
 	XMLUpdateNode(doc, common, false, "auto_play", "%d", (int) glMRConfig.AutoPlay);
 	XMLUpdateNode(doc, common, false, "server", glDeviceParam.server);
@@ -178,6 +179,7 @@ static void LoadConfigItem(tMRConfig *Conf, sq_dev_param_t *sq_conf, char *name,
 	if (!strcmp(name, "max_volume")) Conf->MaxVolume = atol(val);
 	if (!strcmp(name, "auto_play")) Conf->AutoPlay = atol(val);
 	if (!strcmp(name, "accept_nexturi")) Conf->AcceptNextURI = atol(val);
+	if (!strcmp(name, "short_track_threshold")) Conf->ShortTrackThreshold = atol(val);
 	if (!strcmp(name, "next_delay")) sq_conf->next_delay = atol(val);
 	if (!strcmp(name, "send_metadata")) Conf->SendMetaData = atol(val);
 	if (!strcmp(name, "send_coverart")) Conf->SendCoverArt = atol(val);
@@ -186,10 +188,9 @@ static void LoadConfigItem(tMRConfig *Conf, sq_dev_param_t *sq_conf, char *name,
 	if (!strcmp(name, "coverart")) strcpy(sq_conf->coverart, val);
 	if (!strcmp(name, "mac"))  {
 		unsigned mac[6];
-		int i;
-		// seems to be a Windows scanf buf, cannot support %hhx
+		// seems to be a Windows scanf bug, cannot support %hhx
 		sscanf(val,"%2x:%2x:%2x:%2x:%2x:%2x", &mac[0], &mac[1], &mac[2], &mac[3], &mac[4], &mac[5]);
-		for (i = 0; i < 6; i++) sq_conf->mac[i] = mac[i];
+		for (int i = 0; i < 6; i++) sq_conf->mac[i] = mac[i];
 	}
 #ifdef RESAMPLE
 	if (!strcmp(name, "resample_options")) strcpy(sq_conf->resample_options, val);

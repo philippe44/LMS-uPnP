@@ -68,7 +68,8 @@ typedef struct sMRConfig {
 	int			MaxVolume;
 	bool		AutoPlay;
 	char		ForcedMimeTypes[STR_LEN];
-	char		CustomPattern[STR_LEN * 8];
+	int			ShortTrackThreshold;
+	char		CustomPattern[STR_LEN * 8]; // I have no idea what was the objective of that...
 
 } tMRConfig;
 
